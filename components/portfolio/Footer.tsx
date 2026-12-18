@@ -1,5 +1,6 @@
 import { AnimatedLink } from "@/components/portfolio/AnimatedLink"
 import { Container } from "@/components/portfolio/Container"
+import { SplitReveal } from "@/components/portfolio/SplitReveal"
 import { ThemeToggle } from "@/components/portfolio/ThemeToggle"
 import { site } from "@/lib/site"
 
@@ -10,8 +11,8 @@ export function Footer() {
   return (
     <footer className="overflow-hidden border-t border-border">
       <Container size="wide" className="pt-14 md:pt-20">
-        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr]">
-          <div className="sm:col-span-2 md:col-span-1">
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-[2fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
             <p className="text-lg font-medium">Junior GTM &amp; Marketing Operations</p>
             <p className="mt-2 text-muted-foreground">Paris · Disponible en septembre 2027</p>
           </div>
@@ -65,7 +66,18 @@ export function Footer() {
             className="font-serif leading-[0.78] font-normal tracking-[-0.045em] whitespace-nowrap select-none"
             style={{ fontSize: "18.8cqw" }}
           >
-            Th<span className="text-accent-text">é</span>o Noyon
+            <SplitReveal>
+              <span className="split-w">
+                <span className="split-i" style={{ "--i": 0 } as React.CSSProperties}>
+                  Th<span className="text-accent-text">é</span>o
+                </span>
+              </span>{" "}
+              <span className="split-w">
+                <span className="split-i" style={{ "--i": 1 } as React.CSSProperties}>
+                  Noyon
+                </span>
+              </span>
+            </SplitReveal>
           </p>
         </div>
 

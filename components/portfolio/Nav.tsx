@@ -41,7 +41,11 @@ export function Nav() {
       className={cn(
         "sticky top-0 z-50 border-b transition-colors duration-300",
         overlay
-          ? "border-transparent bg-transparent text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]"
+          ? cn(
+              "border-transparent text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]",
+              // Verre sombre dès qu'on défile : le bas du hero ne se mêle pas aux liens.
+              scrolled ? "bg-[#141413]/55 backdrop-blur-md" : "bg-transparent"
+            )
           : scrolled
             ? "border-border bg-background/80 backdrop-blur-md"
             : "border-transparent bg-background"

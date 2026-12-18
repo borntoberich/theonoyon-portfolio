@@ -21,7 +21,7 @@ export const figaro: PressItem = {
   tag: "Le Figaro · Champs Libres",
   title: "À 25 ans, il gère son patrimoine avec une IA à 20 euros par mois",
   summary:
-    "Portrait publié dans Le Figaro Champs Libres sur ma démarche de conception d'une architecture conversationnelle avec Claude pour piloter mes décisions patrimoniales — avec roadmap, protocoles comportementaux et garde-fous.",
+    "Portrait publié dans Le Figaro Champs Libres sur ma démarche de conception d'une architecture conversationnelle avec Claude pour piloter mes décisions patrimoniales - avec roadmap, protocoles comportementaux et garde-fous.",
   byline: "17 septembre 2026 · Adrien Bez",
   meta: [
     { label: "Media", value: "Le Figaro · Champs Libres" },
@@ -56,7 +56,7 @@ export const figaro: PressItem = {
         },
         {
           type: "p",
-          text: "L'article met en regard ma démarche avec les réserves de l'Autorité des marchés financiers (AMF) sur l'usage de l'IA comme source de conseil financier — un point de vigilance que je partage pleinement et qui a nourri la conception du système (voir le case study Family office personnel).",
+          text: "L'article met en regard ma démarche avec les réserves de l'Autorité des marchés financiers (AMF) sur l'usage de l'IA comme source de conseil financier - un point de vigilance que je partage pleinement et qui a nourri la conception du système (voir le case study Family office personnel).",
         },
       ],
     },
@@ -69,7 +69,7 @@ export const figaro: PressItem = {
           items: [
             "L'IA conversationnelle est un copilote méthodologique, pas un conseiller. Le framing est essentiel : garder la tête froide face au marché, demander à l'IA de laisser place au doute plutôt que de produire des certitudes.",
             "La qualité des décisions dépend de la qualité du mandat initial. Un prompt bien construit, avec objectifs clairs et contraintes explicites, change tout.",
-            "L'exercice déborde largement de la finance personnelle. Les méthodes que j'ai éprouvées sur ce projet — mandat clair, protocoles, garde-fous — se transposent à tous les workflows IA que je conçois en contexte pro.",
+            "L'exercice déborde largement de la finance personnelle. Les méthodes que j'ai éprouvées sur ce projet - mandat clair, protocoles, garde-fous - se transposent à tous les workflows IA que je conçois en contexte pro.",
           ],
         },
       ],
@@ -82,7 +82,7 @@ export const figaro: PressItem = {
   },
   seo: {
     title:
-      "Portrait Le Figaro — À 25 ans, il gère son patrimoine avec une IA à 20 euros par mois",
+      "Portrait Le Figaro - À 25 ans, il gère son patrimoine avec une IA à 20 euros par mois",
     description:
       "Portrait publié dans Le Figaro Champs Libres sur ma démarche de conception d'une architecture conversationnelle avec Claude pour piloter mes décisions patrimoniales.",
   },

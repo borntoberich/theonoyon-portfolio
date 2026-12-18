@@ -174,3 +174,76 @@
     font-variation-settings: "SOFT" 100;
   }
 }
+
+/* ─── Titres révélés mot par mot (SplitReveal) ─────────────
+   Masque en clip-path (n'altère ni la ligne de base ni la mise en page),
+   élargi pour laisser respirer accents et jambages. */
+.split-w {
+  display: inline-block;
+}
+
+.split-i {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .split[data-split] .split-w {
+    clip-path: inset(-0.4em -0.25em -0.3em -0.25em);
+  }
+
+  .split[data-split] .split-i {
+    transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 70ms);
+  }
+
+  .split[data-split="armed"] .split-i {
+    transform: translateY(calc(100% + 0.7em));
+  }
+}
+
+/* ─── Manifeste : mots allumés au fil du scroll ───────────
+   Teinte « éteinte » ≥ 3:1 (texte large) dans les deux modes. */
+:root {
+  --manifesto-dim: #8a8883;
+}
+
+.dark {
+  --manifesto-dim: #807e78;
+}
+
+@keyframes manifesto-word {
+  from {
+    color: var(--manifesto-dim);
+  }
+  to {
+    color: var(--foreground);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .manifesto {
+      view-timeline: --manifesto block;
+    }
+
+    .manifesto-w {
+      animation: manifesto-word linear both;
+      animation-timeline: --manifesto;
+      animation-range: cover calc(12% + var(--p) * 32%) cover calc(20% + var(--p) * 32%);
+    }
+  }
+}
+
+/* ─── Grain papier ─────────────────────────────────────────
+   Bruit SVG en tuile, très léger, peint une fois (pas de calque fixe). */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .08 0 0 0 0 .07 .15 0 0 0 -.068'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+.dark {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .98 0 0 0 0 .94 .12 0 0 0 -.055'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+body {
+  background-image: var(--grain);
+}

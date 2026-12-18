@@ -155,7 +155,7 @@ export const projects: Project[] = [
             items: [
               "L'analyse process est un préalable non négociable à toute proposition IA. Sans cartographie honnête du réel, on automatise un processus imaginé et non le processus vécu.",
               "La friction chiffrée est bien plus persuasive que la friction ressentie. \"63% des réservations sans référence produit\" a plus de poids en comité que \"c'est compliqué\".",
-              "L'IA n'est pas toujours la meilleure réponse. Pour être défendable, la proposition doit démontrer que l'IA fait ce qu'un système déterministe ne peut pas faire — sinon on empile de la complexité.",
+              "L'IA n'est pas toujours la meilleure réponse. Pour être défendable, la proposition doit démontrer que l'IA fait ce qu'un système déterministe ne peut pas faire - sinon on empile de la complexité.",
             ],
           },
         ],
@@ -166,7 +166,7 @@ export const projects: Project[] = [
       href: "/projects/quality-control",
     },
     seo: {
-      title: "Automatisation IA d'un processus Trade Marketing 5,5 M€ — Théo Noyon",
+      title: "Automatisation IA d'un processus Trade Marketing 5,5 M€ - Théo Noyon",
       description:
         "Cartographie end-to-end et architecture IA d'un processus multi-pays chez Manutan Group. Comité innovation.",
     },
@@ -293,7 +293,7 @@ export const projects: Project[] = [
       },
     ],
     seo: {
-      title: "Automatiser le contrôle des animations trade — Théo Noyon",
+      title: "Automatiser le contrôle des animations trade - Théo Noyon",
       description:
         "Un navigateur piloté qui vérifie la mise en ligne de ≈ 1 000 animations trade par an chez Manutan Group. Pilote validé, déployé sur 17 sites.",
     },
@@ -337,7 +337,7 @@ export const projects: Project[] = [
           },
           {
             type: "p",
-            text: "À l'échelle du volume de briefs traités mensuellement, ce temps se cumulait en une friction opérationnelle mesurable. Le problème n'était pas la qualité des briefs — c'était la structure des briefs. Les émetteurs remplissaient des templates statiques qui n'anticipaient pas les questions récurrentes de la Content Factory.",
+            text: "À l'échelle du volume de briefs traités mensuellement, ce temps se cumulait en une friction opérationnelle mesurable. Le problème n'était pas la qualité des briefs - c'était la structure des briefs. Les émetteurs remplissaient des templates statiques qui n'anticipaient pas les questions récurrentes de la Content Factory.",
           },
         ],
       },
@@ -392,7 +392,7 @@ export const projects: Project[] = [
       },
     ],
     seo: {
-      title: "Agent IA dans une Content Factory Groupe — Théo Noyon",
+      title: "Agent IA dans une Content Factory Groupe - Théo Noyon",
       description:
         "Développement d'un agent IA en production pour un workflow content marketing multi-pays chez Manutan Group.",
     },
@@ -401,7 +401,7 @@ export const projects: Project[] = [
     slug: "family-office",
     tag: "Personal AI tooling",
     title:
-      "Family office personnel — architecture IA pour la gestion patrimoniale",
+      "Family office personnel - architecture IA pour la gestion patrimoniale",
     summary:
       "Conception d'une architecture conversationnelle avec Claude pour piloter mes décisions patrimoniales : mandat clair, roadmap, protocoles comportementaux, garde-fous. Projet documenté par Le Figaro.",
     org: "Projet personnel",
@@ -454,7 +454,7 @@ export const projects: Project[] = [
             type: "ul",
             items: [
               "Ils sont réactifs plutôt que méthodologiques. Ils suivent ce que l'utilisateur a fait, mais ne l'aident pas à décider ce qu'il doit faire.",
-              "Ils ne gèrent pas les biais comportementaux. Vendre après une baisse, acheter sur un pic, se laisser emporter par une mode — aucun outil ne protège activement contre ça.",
+              "Ils ne gèrent pas les biais comportementaux. Vendre après une baisse, acheter sur un pic, se laisser emporter par une mode - aucun outil ne protège activement contre ça.",
               "Ils ne personnalisent pas la décision. Les règles sont génériques, pas calibrées sur les objectifs de vie de l'utilisateur.",
             ],
           },
@@ -476,7 +476,7 @@ export const projects: Project[] = [
             items: [
               {
                 title: "Un mandat clair.",
-                text: "Un prompt structuré qui définit : qui je suis financièrement, mes horizons temporels, mes objectifs long terme, mes contraintes de risque, mes principes non négociables. Ce mandat est le \"contrat\" avec l'IA — il cadre toutes les conversations suivantes.",
+                text: "Un prompt structuré qui définit : qui je suis financièrement, mes horizons temporels, mes objectifs long terme, mes contraintes de risque, mes principes non négociables. Ce mandat est le \"contrat\" avec l'IA - il cadre toutes les conversations suivantes.",
               },
               {
                 title: "Une roadmap patrimoniale.",
@@ -503,7 +503,7 @@ export const projects: Project[] = [
           },
           {
             type: "p",
-            text: "L'article confronte la démarche aux réserves de l'Autorité des marchés financiers sur l'usage de l'IA comme source de conseil financier — un point de vigilance qui a précisément nourri la conception des garde-fous.",
+            text: "L'article confronte la démarche aux réserves de l'Autorité des marchés financiers sur l'usage de l'IA comme source de conseil financier - un point de vigilance qui a précisément nourri la conception des garde-fous.",
           },
         ],
         cta: { label: "Lire l'article Le Figaro →", href: "/press/figaro" },
@@ -518,7 +518,7 @@ export const projects: Project[] = [
           {
             type: "ul",
             items: [
-              "La qualité du mandat initial détermine la qualité de toutes les sorties. Un prompt bien structuré, avec objectifs, contraintes et principes explicites, change radicalement la pertinence des réponses — bien plus que le choix du modèle.",
+              "La qualité du mandat initial détermine la qualité de toutes les sorties. Un prompt bien structuré, avec objectifs, contraintes et principes explicites, change radicalement la pertinence des réponses - bien plus que le choix du modèle.",
               "Le framing \"copilote\" plutôt qu'\"oracle\" est essentiel pour une IA bien utilisée. L'IA doit laisser place au doute, pas produire des certitudes. Ce framing s'applique au marketing autant qu'à la finance.",
               "Les méthodes se transfèrent. Mandat clair, roadmap, protocoles, garde-fous : ces quatre blocs que j'ai éprouvés sur ce projet personnel structurent désormais tous les workflows IA que je conçois en contexte pro.",
             ],
@@ -528,7 +528,7 @@ export const projects: Project[] = [
     ],
     seo: {
       title:
-        "Family office personnel — architecture IA pour la gestion patrimoniale — Théo Noyon",
+        "Family office personnel - architecture IA pour la gestion patrimoniale - Théo Noyon",
       description:
         "Conception d'une architecture conversationnelle avec Claude pour piloter mes décisions patrimoniales. Projet personnel documenté dans Le Figaro.",
     },
@@ -673,7 +673,7 @@ export const projects: Project[] = [
     },
     seo: {
       title:
-        "Recherche appliquée : sponsoring esport & relations parasociales — Théo Noyon",
+        "Recherche appliquée : sponsoring esport & relations parasociales - Théo Noyon",
       description:
         "Étude pilote quantitative sur les mécanismes d'efficacité du sponsoring esport (LEC, Karmine Corp, Razer). KEDGE, 18/20.",
     },

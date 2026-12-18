@@ -94,7 +94,7 @@ export function QualityControlDiagram() {
                 </span>
                 <ul className="mt-1.5 space-y-0.5 text-sm text-muted-foreground">
                   {outcome.items.map((item) => (
-                    <li key={item}>— {item}</li>
+                    <li key={item}>- {item}</li>
                   ))}
                 </ul>
               </div>

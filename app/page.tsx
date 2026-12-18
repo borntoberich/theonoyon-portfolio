@@ -2,12 +2,15 @@ import Link from "next/link"
 
 import { AnimatedLink } from "@/components/portfolio/AnimatedLink"
 import { Container } from "@/components/portfolio/Container"
+import { CountUp } from "@/components/portfolio/CountUp"
 import { Hero } from "@/components/portfolio/Hero"
 import { ProjectCard, projectCardProps } from "@/components/portfolio/ProjectCard"
+import { Manifesto } from "@/components/portfolio/Manifesto"
 import { H2 } from "@/components/portfolio/Prose"
 import { Reveal } from "@/components/portfolio/Reveal"
 import { SectionBadge } from "@/components/portfolio/SectionBadge"
 import { ShaderCanvas } from "@/components/portfolio/ShaderCanvas"
+import { SplitReveal } from "@/components/portfolio/SplitReveal"
 import { projects } from "@/content/projects"
 import { site } from "@/lib/site"
 
@@ -49,6 +52,16 @@ const stats = [
   },
 ]
 
+/** Ligne-manifeste, reprise de la page About. */
+const manifesto =
+  "Mon terrain de jeu : l'IA appliquée au marketing en environnement enterprise. Pas les démos et les slides d'inspiration - la production réelle, avec ses contraintes de scale, d'adoption et de fiabilité."
+
+const facts = [
+  { label: "Currently", value: "Alternant Growth Marketing\u00a0· Manutan Group (17\u00a0pays)" },
+  { label: "Education", value: "Master KEDGE Strategic Branding & Marketing\u00a0· 2027" },
+  { label: "Based in", value: "Paris" },
+]
+
 export default function HomePage() {
   return (
     <>
@@ -68,7 +81,7 @@ export default function HomePage() {
                     className={`group flex h-full flex-col gap-3 py-8 ${i === 0 ? "md:pr-8" : "md:px-8"}`}
                   >
                     <span className="font-serif text-[48px] leading-none font-normal tracking-[-0.03em] md:text-[60px]">
-                      {stat.value}
+                      <CountUp value={stat.value} />
                     </span>
                     <span className="text-muted-foreground">{stat.label}</span>
                     <span className="mt-auto pt-2 font-mono text-[13px] tracking-[0.02em] text-muted-foreground transition-colors duration-200 group-hover:text-accent-text">
@@ -82,22 +95,28 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section id="projects" aria-labelledby="projects-title" className="scroll-mt-20 py-16 md:py-24">
+      <section
+        id="projects"
+        aria-labelledby="projects-title"
+        className="scroll-mt-20 py-16 md:py-24"
+      >
         <Container size="wide">
-          <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <SectionBadge index="01" label="Selected work" />
               <H2 id="projects-title" className="mt-4">
-                Projects
+                <SplitReveal>Projects</SplitReveal>
               </H2>
             </div>
-            <AnimatedLink
-              href="/projects"
-              className="text-sm text-muted-foreground hover:text-foreground"
-            >
-              All projects →
-            </AnimatedLink>
-          </Reveal>
+            <Reveal delay={0.2}>
+              <AnimatedLink
+                href="/projects"
+                className="text-sm text-muted-foreground hover:text-foreground"
+              >
+                All projects →
+              </AnimatedLink>
+            </Reveal>
+          </div>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {projects.map((project, i) => (
               <Reveal
@@ -112,52 +131,67 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <section aria-labelledby="about-title" className="py-16 md:py-24">
+      <section aria-labelledby="about-title" className="py-16 md:py-28">
         <Container size="wide">
-          <Reveal className="grid gap-6 border-t border-border pt-12 md:grid-cols-[1fr_2fr] md:gap-12">
+          <div className="grid gap-8 border-t border-border pt-12 md:grid-cols-[1fr_2fr] md:gap-12">
             <div>
               <SectionBadge index="02" label="About" />
               <H2 id="about-title" className="mt-4">
-                About
+                <SplitReveal>About</SplitReveal>
               </H2>
             </div>
             <div className="md:pt-9">
-              <p className="max-w-[640px] text-lg leading-[1.6] md:text-xl">
-                Alternant Growth Marketing chez Manutan Group (17 pays), avec une expertise
-                concrète en IA appliquée au marketing. Master KEDGE Strategic Branding &amp;
-                Marketing, promotion 2027.
-              </p>
-              <p className="mt-6">
-                <AnimatedLink href="/about">Read more →</AnimatedLink>
-              </p>
+              <Manifesto
+                text={manifesto}
+                className="font-serif text-[22px] leading-[1.4] font-normal tracking-[-0.01em] text-pretty md:text-[38px] md:leading-[1.25] md:tracking-[-0.015em] lg:text-[44px]"
+              />
+              <Reveal>
+                <dl className="mt-14 grid gap-6 border-t border-border pt-8 sm:grid-cols-3">
+                  {facts.map((fact) => (
+                    <div key={fact.label}>
+                      <dt className="font-mono text-[12px] tracking-[0.02em] text-muted-foreground uppercase">
+                        {fact.label}
+                      </dt>
+                      <dd className="mt-2">{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-10">
+                  <AnimatedLink href="/about">Read more →</AnimatedLink>
+                </p>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
       <section aria-labelledby="contact-title" className="px-2 pb-6 md:px-3">
         <div className="relative isolate overflow-hidden rounded-[28px] bg-[#141413] text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]">
-          <ShaderCanvas params={{ dark: 0.85, seed: 1.7 }} showControl={false} className="opacity-50" />
+          <ShaderCanvas
+            params={{ dark: 0.85, seed: 1.7 }}
+            showControl={false}
+            className="opacity-50"
+          />
           {/* Voile : lisibilité du titre et des lignes de contact. */}
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(20_20_19/0.92)_0%,rgb(20_20_19/0.7)_55%,rgb(20_20_19/0.35)_100%)]"
           />
           <Container size="wide" className="py-16 md:py-28">
-            <Reveal>
-              <p className="font-mono text-[13px] tracking-[0.02em] text-[#faf9f5]/70">
-                <span className="text-[#faf9f5]">03</span>
-                <span aria-hidden="true"> / </span>
-                <span className="sr-only"> — </span>
-                Contact
-              </p>
-              <h2
-                id="contact-title"
-                className="mt-6 max-w-[900px] font-serif text-[40px] leading-[1.05] font-normal tracking-[-0.02em] md:text-[72px]"
-              >
-                Disponible en CDD ou CDI à partir de septembre 2027.
-              </h2>
+            <p className="font-mono text-[13px] tracking-[0.02em] text-[#faf9f5]/70">
+              <span className="text-[#faf9f5]">03</span>
+              <span aria-hidden="true"> / </span>
+              <span className="sr-only"> — </span>
+              Contact
+            </p>
+            <h2
+              id="contact-title"
+              className="mt-6 max-w-[900px] font-serif text-[40px] leading-[1.05] font-normal tracking-[-0.02em] md:text-[72px]"
+            >
+              <SplitReveal>Disponible en CDD ou CDI à partir de septembre 2027.</SplitReveal>
+            </h2>
 
+            <Reveal delay={0.3}>
               <ul className="mt-14 border-t border-[#faf9f5]/20">
                 {contactRows.map((row) => (
                   <li key={row.label} className="border-b border-[#faf9f5]/20">

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 
 export const ogSize = { width: 1200, height: 630 }
-export const ogAlt = "Théo Noyon — Junior GTM & Marketing Operations"
+export const ogAlt = "Théo Noyon - Junior GTM & Marketing Operations"
 
 /** Charge un TTF depuis Google Fonts au build (Satori ne lit pas le woff2). */
 async function loadGoogleFont(family: string, weight: number, axes = "wght", values = `${weight}`) {

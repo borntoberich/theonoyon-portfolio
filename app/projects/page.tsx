@@ -8,7 +8,7 @@ import { projects } from "@/content/projects"
 import { pageMetadata } from "@/lib/metadata"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Projects — Théo Noyon",
+  title: "Projects - Théo Noyon",
   description:
     "Alternant Growth Marketing chez Manutan Group, expertise concrète en IA appliquée au marketing multi-marchés. Master KEDGE 2027.",
   path: "/projects",

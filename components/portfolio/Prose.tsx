@@ -64,7 +64,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             {block.items.map((item, j) => (
               <li key={j} className="grid grid-cols-[2rem_1fr]">
                 <span aria-hidden="true" className="text-muted-foreground">
-                  —
+                  -
                 </span>
                 <Item item={item} />
               </li>

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   creator: site.name,
   ...pageMetadata({
-    title: "Théo Noyon — Junior GTM & Marketing Operations",
+    title: "Théo Noyon - Junior GTM & Marketing Operations",
     description:
       "Alternant Growth Marketing chez Manutan Group, expertise concrète en IA appliquée au marketing multi-marchés. Master KEDGE 2027.",
     path: "/",

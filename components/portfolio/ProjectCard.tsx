@@ -49,9 +49,15 @@ export function ProjectCard({
       >
         <Link href={href} className="focus-visible:outline-none">
           <span aria-hidden="true" className="absolute inset-0 rounded-2xl" />
-          <span className="link-underline">{title}</span>
+          {title}
         </Link>
       </Heading>
+
+      {/* Petite barre d'accent sous le titre : visible partout (tactile compris), s'allonge au survol. */}
+      <span
+        aria-hidden="true"
+        className="mt-4 block h-px w-10 bg-accent transition-[width] duration-300 ease-out group-hover:w-16 group-has-[a:focus-visible]:w-16 motion-reduce:transition-none"
+      />
 
       <p className={featured ? "mt-4 max-w-[720px] text-muted-foreground md:text-lg" : "mt-3 text-muted-foreground"}>
         {summary}

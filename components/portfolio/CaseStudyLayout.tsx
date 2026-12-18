@@ -112,7 +112,13 @@ export function NextProject({ project }: { project: Project }) {
           href={`/projects/${project.slug}`}
           className="group mt-4 inline-flex items-baseline gap-3 font-serif text-2xl leading-snug font-normal tracking-[-0.01em] text-accent-text md:text-2xl"
         >
-          <span className="link-underline">{project.title}</span>
+          <span>
+            {project.title}
+            <span
+              aria-hidden="true"
+              className="mt-3 block h-px w-10 bg-accent transition-[width] duration-300 ease-out group-hover:w-16 group-focus-visible:w-16 motion-reduce:transition-none"
+            />
+          </span>
           <span
             aria-hidden="true"
             className="shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"

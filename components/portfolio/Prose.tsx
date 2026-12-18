@@ -1,4 +1,5 @@
 import type { Block, ListItem } from "@/content/projects"
+import { QualityControlDiagram } from "@/components/portfolio/QualityControlDiagram"
 import { cn } from "@/lib/utils"
 
 /** Styles typographiques partagés (case studies, About). */
@@ -38,6 +39,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
     <div className="space-y-5">
       {blocks.map((block, i) => {
         if (block.type === "p") return <p key={i}>{block.text}</p>
+
+        if (block.type === "figure") return <QualityControlDiagram key={i} />
 
         if (block.type === "ol")
           return (

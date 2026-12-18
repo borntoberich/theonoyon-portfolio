@@ -4,6 +4,8 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "ul"; items: ListItem[] }
   | { type: "ol"; items: ListItem[] }
+  /** Schéma codé dans le site. */
+  | { type: "figure"; figure: "quality-control-workflow" }
 
 /** Bouton outlined : lien interne, externe (nouvel onglet) ou téléchargement. */
 export type Cta = {
@@ -24,7 +26,12 @@ export type Section = {
 export type Meta = { label: string; value: string }[]
 
 export type Project = {
-  slug: "agent-ia" | "automation-ia" | "family-office" | "esport-research"
+  slug:
+    | "agent-ia"
+    | "automation-ia"
+    | "quality-control"
+    | "family-office"
+    | "esport-research"
   /** Card */
   tag: string
   title: string
@@ -154,10 +161,141 @@ export const projects: Project[] = [
         ],
       },
     ],
+    cta: {
+      label: "Voir la suite : le contrôle après mise en ligne →",
+      href: "/projects/quality-control",
+    },
     seo: {
       title: "Automatisation IA d'un processus Trade Marketing 5,5 M€ — Théo Noyon",
       description:
         "Cartographie end-to-end et architecture IA d'un processus multi-pays chez Manutan Group. Comité innovation.",
+    },
+  },
+  {
+    slug: "quality-control",
+    tag: "Quality control",
+    title: "Automatiser le contrôle de la mise en ligne des animations trade",
+    summary:
+      "Un navigateur piloté vérifie que les animations vendues aux fournisseurs sont bien en ligne et signale les anomalies. Conçu seul, pilote validé, déployé sur les 17 sites e-commerce du groupe.",
+    org: "Manutan Group",
+    date: "2026",
+    tags: ["Automation", "Quality-control", "AI-prototyping"],
+    tldr: "Automatisation du contrôle de ≈ 1 000 animations trade par an, soit ≈ 5,5 M€ de contributions fournisseurs : ≈ 81 % de temps de contrôle en moins et des anomalies détectées dès la mise en ligne. Conçu seul, pilote validé, déployé sur les 17 sites e-commerce du groupe.",
+    meta: [
+      { label: "Context", value: "Manutan Group · Trade Marketing" },
+      { label: "Period", value: "2026" },
+      {
+        label: "Role",
+        value: "Cadrage du besoin, conception du workflow, prototypage IA",
+      },
+      {
+        label: "Status",
+        value: "Pilote validé, déployé sur les 17 sites e-commerce du groupe",
+      },
+    ],
+    sections: [
+      {
+        heading: "Le contexte",
+        blocks: [
+          {
+            type: "p",
+            text: "Ce projet prolonge la cartographie du processus Trade Marketing, qui couvre le parcours d'une animation jusqu'à sa mise en ligne. Celui-ci couvre l'après : contrôler que les animations vendues aux fournisseurs sont réellement en ligne.",
+          },
+          {
+            type: "p",
+            text: "Carrousels produits sponsorisés, bannières catégorie, packs, logos menu, pages marque : ces animations représentent environ 5,5 M€ de contributions fournisseurs par an, soit environ 1 000 animations.",
+          },
+        ],
+        cta: {
+          label: "Voir la cartographie du processus →",
+          href: "/projects/automation-ia",
+        },
+      },
+      {
+        heading: "Le problème",
+        blocks: [
+          {
+            type: "p",
+            text: "Prouver qu'une animation est en ligne se faisait à la main, en une suite d'étapes répétées pour chaque animation :",
+          },
+          {
+            type: "ol",
+            items: [
+              "Trouver la page et attendre son chargement.",
+              "Refuser les cookies.",
+              "Cliquer chaque position du carrousel.",
+              "Capturer, encadrer, nommer et ranger la preuve.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Ce contrôle était lent, et surtout tardif. Quand on découvre qu'une animation n'a jamais été activée, il faut la reporter. Ces reports s'accumulent en backlog tout au long de l'année.",
+          },
+        ],
+      },
+      {
+        heading: "La solution",
+        blocks: [
+          {
+            type: "p",
+            text: "J'ai prototypé avec Claude un navigateur piloté qui reproduit le contrôle manuel, de bout en bout :",
+          },
+          { type: "figure", figure: "quality-control-workflow" },
+          {
+            type: "p",
+            text: "L'outil produit des captures nommées selon une convention et un récapitulatif avec les URLs et un statut. Il signale les anomalies au lieu de livrer une capture vide : un contrôle qui ne trouve rien doit le dire.",
+          },
+          {
+            type: "p",
+            text: "Seul prérequis : disposer de l'URL de chaque animation, là où elle est intégrée. L'objectif est de la récupérer automatiquement depuis les données internes plutôt que de la faire saisir à la main.",
+          },
+        ],
+      },
+      {
+        heading: "Les résultats",
+        blocks: [
+          {
+            type: "p",
+            text: "Le pilote a porté sur un site et 55 animations. Il a détecté 9 anomalies, soit environ 16 % de l'échantillon. Validé par l'équipe, l'outil a ensuite été déployé sur les 17 sites e-commerce du groupe.",
+          },
+          {
+            type: "p",
+            text: "Sur environ 1 000 animations par an :",
+          },
+          {
+            type: "ul",
+            items: [
+              "Environ 10 minutes par animation à la main, moins de 2 minutes automatisé.",
+              "Environ 167 heures de contrôle par an à la main, contre environ 31 heures automatisé.",
+              "Environ 135 heures gagnées par an, soit environ 17 jours de travail (≈ 81 %).",
+              "Environ 160 anomalies par an repérées par l'outil.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Le bénéfice clé n'est pas le temps gagné, c'est la détection plus précoce. Une animation non activée repérée à la mise en ligne, et non des semaines plus tard, évite un report et freine l'accumulation du backlog sur l'année.",
+          },
+        ],
+      },
+      {
+        heading: "Ce que j'en retiens",
+        blocks: [
+          { type: "p", text: "Trois apprentissages :" },
+          {
+            type: "ul",
+            items: [
+              "Le bon indicateur n'est pas toujours le plus visible. Le temps gagné se chiffre facilement, mais c'est la détection au bon moment qui change le quotidien des équipes.",
+              "Un outil de contrôle doit savoir dire qu'il n'a rien trouvé. Une anomalie signalée a plus de valeur qu'une capture vide livrée sans alerte.",
+              "Un pilote court et mesuré convainc mieux qu'une présentation. Un site et 55 animations ont suffi à faire valider le déploiement sur les 17 sites.",
+            ],
+          },
+        ],
+      },
+    ],
+    seo: {
+      title: "Automatiser le contrôle des animations trade — Théo Noyon",
+      description:
+        "Un navigateur piloté qui vérifie la mise en ligne de ≈ 1 000 animations trade par an chez Manutan Group. Pilote validé, déployé sur 17 sites.",
     },
   },
   {

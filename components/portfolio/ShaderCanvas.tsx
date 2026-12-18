@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils"
 
 /**
  * Visuel génératif animé (hero, panneau Contact).
- * - Réagit à la souris (tourbillon, parallaxe) et au défilement (le motif s'écoule et s'assombrit).
- * - Démarre après le chargement, s'arrête hors écran et onglet masqué, 30 images/s.
+ * - Réagit à la souris (parallaxe douce) et au défilement (le motif s'écoule et s'assombrit).
+ * - Démarre après le chargement, s'arrête hors écran et onglet masqué.
+ * - ~60 images/s à cadence régulière ; la résolution baisse d'elle-même si le GPU peine.
  * - prefers-reduced-motion ou rendu sans GPU : une seule image fixe.
  * - Sans WebGL : le dégradé CSS du conteneur reste visible.
  */
@@ -48,15 +49,19 @@ export function ShaderCanvas({
     const reduced =
       program.software || window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const finePointer = window.matchMedia("(pointer: fine)").matches
-    // Rendu sous-échantillonné : le motif est doux, inutile de payer la pleine résolution.
-    const scale =
-      Math.min(window.devicePixelRatio || 1, 1.5) *
-      (window.innerWidth < 768 ? 0.45 : 0.6) *
-      (program.software ? 0.5 : 1)
+    // Résolution du canvas en pixels par pixel CSS. Assez fine pour que les
+    // points du motif ne crépitent pas ; abaissée automatiquement si besoin.
+    const dpr = window.devicePixelRatio || 1
+    const mobile = window.innerWidth < 768
+    let scale = program.software ? 0.5 : mobile ? Math.min(dpr, 2) * 0.5 : Math.min(dpr, 1.25)
+    const minScale = mobile ? 0.5 : 0.6
 
     let time = 12
     let last = performance.now()
     let raf = 0
+    let frameAvg = 0
+    let frameCount = 0
+    let lastScroll = -1
     let visible = true
     let ready = false
     const mouse: [number, number] = [0, 0]
@@ -77,16 +82,38 @@ export function ShaderCanvas({
         s: scrollProgress(),
       })
 
-    // 30 images/s suffisent pour un mouvement aussi lent.
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop)
-      if (now - last < 1000 / 30) return
-      const dt = Math.min(now - last, 100) / 1000
+      const elapsed = now - last
+      // ~60 images/s : sur un écran 120 Hz on saute une image sur deux, de façon
+      // régulière (seuil sous 16,7 ms pour absorber la gigue de l'horloge).
+      if (elapsed < 1000 / 75) return
       last = now
-      if (!pausedRef.current) {
-        time += dt
-        mouse[0] += (target[0] - mouse[0]) * 0.06
-        mouse[1] += (target[1] - mouse[1]) * 0.06
+      const dt = Math.min(elapsed, 100) / 1000
+
+      if (pausedRef.current) {
+        // En pause : on ne redessine que si le défilement a changé.
+        const sNow = scrollProgress()
+        if (sNow === lastScroll) return
+        lastScroll = sNow
+        draw()
+        return
+      }
+
+      time += dt
+      // Lissage indépendant de la cadence : la souris est rejointe en ~0,5 s.
+      const ease = 1 - Math.exp(-dt / 0.5)
+      mouse[0] += (target[0] - mouse[0]) * ease
+      mouse[1] += (target[1] - mouse[1]) * ease
+
+      // Qualité adaptative : si les images arrivent trop lentement, on baisse la résolution.
+      if (elapsed < 100) {
+        frameAvg = frameCount ? frameAvg * 0.95 + elapsed * 0.05 : elapsed
+        frameCount++
+        if (frameCount > 60 && frameAvg > 24 && scale > minScale) {
+          scale = Math.max(minScale, scale * 0.8)
+          frameCount = 0
+        }
       }
       draw()
     }

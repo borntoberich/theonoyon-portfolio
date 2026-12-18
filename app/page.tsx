@@ -67,7 +67,7 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section aria-label="Chiffres clés" className="pb-8">
+      <section aria-label="Chiffres clés" className="pt-12 pb-8 md:pt-16">
         <Container size="wide">
           <ul className="grid border-y border-border md:grid-cols-3">
             {stats.map((stat, i) => (

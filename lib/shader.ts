@@ -36,13 +36,11 @@ float fbm(vec2 p) {
 
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * r) / r.y;
-  uv -= c + m * 0.05;
+  // Parallaxe douce : le centre suit légèrement la souris (lissée côté JS).
+  uv -= c + m * 0.04;
   uv /= zoom;
   float d = length(uv);
   float a = atan(uv.y, uv.x);
-
-  // Tourbillon près du centre, piloté par la souris
-  a += (m.x * 0.5 - m.y * 0.25) * exp(-d * 1.6);
 
   float seg = 6.2831853 / k;
   a = mod(a, seg);
@@ -57,6 +55,10 @@ void main() {
   vec2 sc = vec2(z * 14.0, a * 34.0);
   vec2 cell = fract(sc) - 0.5;
   float scale = smoothstep(0.5, 0.12, length(cell * vec2(1.0, 1.25)) + 0.25 * n(floor(sc)));
+  // Anti-scintillement : près du centre les points deviennent plus petits qu'un
+  // pixel ; on les fond dans leur valeur moyenne avant qu'ils ne crépitent.
+  float cellsPerPx = 34.0 / (max(d, 1e-4) * r.y * zoom);
+  scale = mix(0.35, scale, 1.0 - smoothstep(0.18, 0.45, cellsPerPx));
 
   vec3 ink = vec3(0.075, 0.072, 0.068);
   vec3 umber = vec3(0.30, 0.20, 0.13);
@@ -69,6 +71,8 @@ void main() {
   col = mix(col, kraft, smoothstep(0.6, 0.78, f + 0.12 * q.x));
   col = mix(col, ivory, smoothstep(0.78, 0.95, f + 0.1 * q.y) * 0.55);
   col *= 0.78 + 0.32 * scale;
+  // Cœur du tunnel : le bruit y devient trop fin pour l'écran, on l'adoucit.
+  col = mix(ink * 1.4, col, smoothstep(0.015, 0.16, d));
 
   col *= mix(mix(1.0, 0.32, dark), 1.0, smoothstep(0.08, 0.85, d));
   col *= 1.0 - 0.25 * smoothstep(0.9, 1.6, d);

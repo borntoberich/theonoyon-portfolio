@@ -1,25 +1,25 @@
 import Link from "next/link"
 
+import { Container } from "@/components/portfolio/Container"
 import { ShaderCanvas } from "@/components/portfolio/ShaderCanvas"
 import { site } from "@/lib/site"
 
 /**
- * Hero plein écran : visuel génératif en fond, texte centré en capitales serif.
- * Panneau sombre identique en light et dark. Remonte sous la nav (-mt-16),
- * qui devient transparente par-dessus (data-hero, voir Nav).
+ * Hero pleine page : visuel génératif bord à bord, texte centré en capitales serif.
+ * Identique en light et dark. Remonte sous la nav (-mt-16), qui devient
+ * transparente par-dessus (data-hero, voir Nav). Pastille et bandeau alignés
+ * sur la grille de la nav.
  */
 export function Hero() {
   return (
-    <section data-hero aria-labelledby="hero-title" className="-mt-16 px-2 pt-2 pb-6 md:px-3 md:pt-3">
+    <section data-hero aria-labelledby="hero-title" className="-mt-16">
       <div
-        className="relative isolate flex min-h-[620px] flex-col overflow-hidden rounded-[28px] text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]"
+        className="relative isolate flex h-svh min-h-[620px] flex-col overflow-hidden text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]"
         style={{
-          height: "calc(100svh - 1rem)",
-          maxHeight: 1040,
           background: "radial-gradient(circle at 50% 50%, #141413 20%, #4d3321 60%, #8f5f3a 100%)",
         }}
       >
-        <div className="flex items-start justify-between px-5 pt-20 md:px-8 md:pt-24">
+        <Container size="wide" className="pt-20 md:pt-24">
           <p className="enter inline-flex items-center gap-2 rounded-full bg-[#141413]/60 px-3 py-1 font-mono text-[12px] tracking-[0.02em] backdrop-blur-sm">
             <span aria-hidden="true" className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#d4a27f] opacity-70 motion-reduce:animate-none" />
@@ -27,7 +27,7 @@ export function Hero() {
             </span>
             Disponible · septembre 2027
           </p>
-        </div>
+        </Container>
 
         <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
           <p className="enter font-serif text-[13px] tracking-[0.28em] uppercase md:text-[17px]">
@@ -52,8 +52,8 @@ export function Hero() {
             className="enter-rise mt-8 max-w-[520px] text-[#faf9f5]/85 md:text-lg"
             style={{ "--delay": "200ms" } as React.CSSProperties}
           >
-            Je conçois et déploie des workflows IA appliqués au marketing dans un
-            environnement multi-marchés.
+            Je conçois et déploie des workflows IA appliqués au marketing dans un environnement
+            multi-marchés.
           </p>
           <div
             className="enter mt-9 flex flex-wrap justify-center gap-3"
@@ -76,24 +76,26 @@ export function Hero() {
         </div>
 
         {/* Mobile : éléments empilés, sans séparateurs qui pendraient en fin de ligne. */}
-        <ul className="flex flex-col items-start gap-y-1 p-5 pr-20 font-mono text-[12px] tracking-[0.02em] text-[#faf9f5]/75 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 md:p-8">
-          <li>Manutan Group</li>
-          <li aria-hidden="true" className="hidden sm:block">
-            ·
-          </li>
-          <li>17 marchés européens</li>
-          <li aria-hidden="true" className="hidden sm:block">
-            ·
-          </li>
-          <li>
-            <Link
-              href="/press/figaro"
-              className="link-underline hover:text-[#faf9f5] [&::after]:bg-[#d4a27f]"
-            >
-              Vu dans Le Figaro →
-            </Link>
-          </li>
-        </ul>
+        <Container size="wide" className="pr-14 pb-6 md:pr-0 md:pb-8">
+          <ul className="flex flex-col items-start gap-y-1 font-mono text-[12px] tracking-[0.02em] text-[#faf9f5]/75 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
+            <li>Manutan Group</li>
+            <li aria-hidden="true" className="hidden sm:block">
+              ·
+            </li>
+            <li>17 marchés européens</li>
+            <li aria-hidden="true" className="hidden sm:block">
+              ·
+            </li>
+            <li>
+              <Link
+                href="/press/figaro"
+                className="link-underline hover:text-[#faf9f5] [&::after]:bg-[#d4a27f]"
+              >
+                Vu dans Le Figaro →
+              </Link>
+            </li>
+          </ul>
+        </Container>
 
         <ShaderCanvas interactive />
       </div>

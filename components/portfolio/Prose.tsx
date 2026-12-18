@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils"
 
 /** Styles typographiques partagés (case studies, About). */
 export const h1Class =
-  "text-[32px] leading-[1.15] font-semibold tracking-[-0.02em] md:text-[44px]"
+  "font-serif text-[36px] leading-[1.1] font-normal tracking-[-0.02em] md:text-[52px]"
 export const h2Class =
-  "text-[28px] leading-[1.2] font-semibold tracking-[-0.01em] md:text-[32px]"
+  "font-serif text-[30px] leading-[1.15] font-normal tracking-[-0.015em] md:text-[38px]"
 
 export function H2({
   id,

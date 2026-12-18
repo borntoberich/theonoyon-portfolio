@@ -16,6 +16,7 @@ export function ProjectCard({
   meta,
   tags,
   headingLevel: Heading = "h3",
+  featured = false,
 }: {
   href: string
   tag: string
@@ -24,9 +25,11 @@ export function ProjectCard({
   meta: string
   tags?: string[]
   headingLevel?: "h2" | "h3"
+  /** Carte mise en avant (homepage) : titre plus grand. */
+  featured?: boolean
 }) {
   return (
-    <article className="group relative rounded-lg border border-border bg-card p-8 transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-ring motion-reduce:hover:translate-y-0">
+    <article className="group relative flex h-full flex-col rounded-2xl border border-transparent bg-card p-8 md:p-10 transition-[transform,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-ring motion-reduce:hover:translate-y-0">
       <div className="flex items-center justify-between">
         <ProjectBadge>{tag}</ProjectBadge>
         <span
@@ -37,16 +40,24 @@ export function ProjectCard({
         </span>
       </div>
 
-      <Heading className="mt-5 text-xl leading-snug font-medium tracking-[-0.01em] md:text-2xl">
+      <Heading
+        className={
+          featured
+            ? "mt-6 max-w-[820px] font-serif text-[28px] leading-[1.15] font-normal tracking-[-0.02em] md:text-[40px]"
+            : "mt-5 font-serif text-[24px] leading-[1.2] font-normal tracking-[-0.01em] md:text-[28px]"
+        }
+      >
         <Link href={href} className="focus-visible:outline-none">
-          <span aria-hidden="true" className="absolute inset-0 rounded-lg" />
+          <span aria-hidden="true" className="absolute inset-0 rounded-2xl" />
           <span className="link-underline">{title}</span>
         </Link>
       </Heading>
 
-      <p className="mt-3 text-muted-foreground">{summary}</p>
+      <p className={featured ? "mt-4 max-w-[720px] text-muted-foreground md:text-lg" : "mt-3 text-muted-foreground"}>
+        {summary}
+      </p>
 
-      <div className="mt-8 flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-auto flex flex-col pt-8 gap-2 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-muted-foreground">{meta}</p>
         {tags && (
           <ul className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[13px] tracking-[0.02em] text-muted-foreground">

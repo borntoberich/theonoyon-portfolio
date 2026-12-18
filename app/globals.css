@@ -3,32 +3,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ─── Palette ──────────────────────────────────────────────
-   Light mode (appliqué quand .dark est absent).
-   --accent-text : variante de l'accent réservée au texte coloré
-   et aux focus rings, pour tenir le contraste WCAG AA.
-   En light, identique à --accent. */
+   DA éditoriale chaude : ivoire, encre, kraft.
+   --accent : kraft clair, réservé aux aplats, traits et illustrations.
+   --accent-text : kraft foncé pour le texte coloré et les focus rings
+   (#8F5F3A sur ivoire = 5,2:1, AA). En dark, le kraft clair suffit (7,3:1). */
 :root {
-  --background: #fafafa;
-  --foreground: #0a0a0b;
-  --muted-foreground: #5f5f5f;
-  --border: #e5e5e5;
-  --accent: #1b3a6b;
-  --accent-text: #1b3a6b;
-  --card: #ffffff;
-  --radius: 8px;
+  --background: #faf9f5;
+  --foreground: #141413;
+  --muted-foreground: #5e5d59;
+  --border: #e8e6dc;
+  --accent: #d4a27f;
+  --accent-text: #8f5f3a;
+  --card: #f0eee6;
+  --radius: 12px;
   color-scheme: light;
 }
 
-/* Dark mode (par défaut via next-themes). */
+/* Dark mode chaud (brun-noir). */
 .dark {
-  --background: #0a0a0b;
-  --foreground: #ededed;
-  --muted-foreground: #8a8a8a;
-  --border: #1f1f1f;
-  --accent: #2952a3;
-  /* #2952A3 sur #0A0A0B = 2.7:1 (échec AA texte). Même teinte éclaircie → 5:1. */
-  --accent-text: #5a7fcc;
-  --card: #111112;
+  --background: #1f1e1d;
+  --foreground: #ecebe4;
+  --muted-foreground: #a3a29c;
+  --border: #3a3936;
+  --accent: #d4a27f;
+  --accent-text: #d4a27f;
+  --card: #2a2927;
   color-scheme: dark;
 }
 
@@ -44,6 +43,10 @@
   --radius-lg: var(--radius);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  /* Couleurs fixes, identiques dans les deux modes (panneau kraft, encre). */
+  --color-kraft: #d4a27f;
+  --color-ink: #141413;
 }
 
 @layer base {
@@ -161,5 +164,13 @@
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* ─── Titres serif ─────────────────────────────────────────
+   Fraunces, axe SOFT au maximum : empattements arrondis, ton chaleureux. */
+@layer base {
+  .font-serif {
+    font-variation-settings: "SOFT" 100;
   }
 }

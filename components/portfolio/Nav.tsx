@@ -35,7 +35,7 @@ export function Nav() {
           : "border-transparent bg-background"
       )}
     >
-      <Container className="flex h-16 items-center justify-between">
+      <Container size="wide" className="flex h-16 items-center justify-between">
         <AnimatedLink
           href="/"
           className="text-[15px] font-medium tracking-[-0.01em]"

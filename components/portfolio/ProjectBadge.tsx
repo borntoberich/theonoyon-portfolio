@@ -11,7 +11,7 @@ export function ProjectBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-[4px] border border-accent/60 px-2 py-0.5 font-mono text-[13px] leading-5 tracking-[0.02em] text-accent-text",
+        "inline-flex items-center rounded-full bg-accent/25 px-2.5 py-0.5 font-mono text-[13px] leading-5 tracking-[0.02em] text-accent-text",
         className
       )}
     >

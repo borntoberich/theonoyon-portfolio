@@ -4,9 +4,9 @@ export const ogSize = { width: 1200, height: 630 }
 export const ogAlt = "Théo Noyon — Junior GTM & Marketing Operations"
 
 /** Charge un TTF depuis Google Fonts au build (Satori ne lit pas le woff2). */
-async function loadGoogleFont(family: string, weight: number) {
+async function loadGoogleFont(family: string, weight: number, axes = "wght", values = `${weight}`) {
   const css = await fetch(
-    `https://fonts.googleapis.com/css2?family=${family.replace(" ", "+")}:wght@${weight}`
+    `https://fonts.googleapis.com/css2?family=${family.replace(" ", "+")}:${axes}@${values}`
   ).then((res) => res.text())
   const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1]
   if (!url) throw new Error(`Font not found: ${family} ${weight}`)
@@ -19,9 +19,15 @@ async function loadGoogleFont(family: string, weight: number) {
  */
 const nbsp = (text: string) => text.replaceAll(" ", "\u00a0")
 
-const ink = "#0a0a0b"
-const muted = "#5f5f5f"
-const accent = "#1b3a6b"
+const ink = "#141413"
+const muted = "#5e5d59"
+const accent = "#8f5f3a"
+const kraft = "#d4a27f"
+const ivory = "#faf9f5"
+const line = "#e8e6dc"
+
+/** Fraunces en version « soft » (titres du site). */
+const loadSerif = () => loadGoogleFont("Fraunces", 400, "SOFT,wght", "100,400")
 
 /** Reprend la section Contact du site (mode clair), avec le nom en titre. */
 export async function renderOgImage() {
@@ -30,6 +36,7 @@ export async function renderOgImage() {
     loadGoogleFont("Geist", 600),
     loadGoogleFont("Geist Mono", 400),
   ])
+  const serif = await loadSerif()
 
   return new ImageResponse(
     (
@@ -41,11 +48,46 @@ export async function renderOgImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 80px 44px",
-          backgroundColor: "#fafafa",
+          backgroundColor: ivory,
           fontFamily: "Geist",
           color: ink,
+          position: "relative",
         }}
       >
+        {/* Signature : forme kraft et éclat, comme l'illustration du hero. */}
+        <div
+          style={{
+            position: "absolute",
+            top: 70,
+            right: 80,
+            width: 230,
+            height: 230,
+            borderRadius: "46% 54% 50% 50% / 52% 44% 56% 48%",
+            backgroundColor: kraft,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <div
+            style={{
+              width: 112,
+              height: 112,
+              borderRadius: 999,
+              backgroundColor: ink,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <svg width="60" height="68" viewBox="318 228 60 68">
+              <path
+                d="M348 228C351 250 356 257 378 262C356 266 351 273 348 296C345 273 340 266 318 262C340 257 345 250 348 228Z"
+                fill={ivory}
+              />
+            </svg>
+          </div>
+        </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 26, color: muted }}>
             {nbsp("Junior GTM & Marketing Operations")}
@@ -54,9 +96,10 @@ export async function renderOgImage() {
             style={{
               display: "flex",
               marginTop: 18,
-              fontSize: 88,
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
+              fontFamily: "Fraunces",
+              fontSize: 104,
+              fontWeight: 400,
+              letterSpacing: "-0.03em",
               lineHeight: 1,
             }}
           >
@@ -78,7 +121,7 @@ export async function renderOgImage() {
             justifyContent: "space-between",
             alignItems: "center",
             paddingTop: 24,
-            borderTop: "1px solid #e5e5e5",
+            borderTop: `1px solid ${line}`,
             fontSize: 22,
             color: muted,
           }}
@@ -94,6 +137,7 @@ export async function renderOgImage() {
         { name: "Geist", data: regular, weight: 400, style: "normal" },
         { name: "Geist", data: semibold, weight: 600, style: "normal" },
         { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
+        { name: "Fraunces", data: serif, weight: 400, style: "normal" },
       ],
     }
   )
@@ -117,6 +161,7 @@ export async function renderArticleOgImage({ eyebrow, title }: { eyebrow: string
     loadGoogleFont("Geist", 600),
     loadGoogleFont("Geist Mono", 400),
   ])
+  const serif = await loadSerif()
 
   return new ImageResponse(
     (
@@ -128,7 +173,7 @@ export async function renderArticleOgImage({ eyebrow, title }: { eyebrow: string
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 80px 44px",
-          backgroundColor: "#fafafa",
+          backgroundColor: ivory,
           fontFamily: "Geist",
           color: ink,
         }}
@@ -142,8 +187,9 @@ export async function renderArticleOgImage({ eyebrow, title }: { eyebrow: string
               display: "flex",
               flexDirection: "column",
               marginTop: 28,
-              fontSize: 68,
-              fontWeight: 600,
+              fontFamily: "Fraunces",
+              fontSize: 76,
+              fontWeight: 400,
               letterSpacing: "-0.02em",
               lineHeight: 1.12,
             }}
@@ -160,7 +206,7 @@ export async function renderArticleOgImage({ eyebrow, title }: { eyebrow: string
             justifyContent: "space-between",
             alignItems: "center",
             paddingTop: 22,
-            borderTop: "1.5px solid #e5e5e5",
+            borderTop: `1.5px solid ${line}`,
             fontSize: 26,
             color: muted,
           }}
@@ -179,6 +225,7 @@ export async function renderArticleOgImage({ eyebrow, title }: { eyebrow: string
         { name: "Geist", data: regular, weight: 400, style: "normal" },
         { name: "Geist", data: semibold, weight: 600, style: "normal" },
         { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
+        { name: "Fraunces", data: serif, weight: 400, style: "normal" },
       ],
     }
   )

@@ -110,7 +110,7 @@ export function NextProject({ project }: { project: Project }) {
         </p>
         <Link
           href={`/projects/${project.slug}`}
-          className="group mt-4 inline-flex items-baseline gap-3 text-xl leading-snug font-medium tracking-[-0.01em] text-accent-text md:text-2xl"
+          className="group mt-4 inline-flex items-baseline gap-3 font-serif text-2xl leading-snug font-normal tracking-[-0.01em] text-accent-text md:text-2xl"
         >
           <span className="link-underline">{project.title}</span>
           <span

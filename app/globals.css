@@ -16,6 +16,13 @@
   --accent-text: #8f5f3a;
   --card: #f0eee6;
   --radius: 12px;
+  /* Couleurs fixes, identiques dans les deux modes : hero, nav posée sur le
+     hero, panneau Contact. À garder en phase avec lib/palette.ts. */
+  --ivory: #faf9f5;
+  --ivory-shade: #f0eee6;
+  --ink: #141413;
+  --kraft: #d4a27f;
+  --kraft-deep: #8f5f3a;
   color-scheme: light;
 }
 
@@ -44,9 +51,11 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
-  /* Couleurs fixes, identiques dans les deux modes (panneau kraft, encre). */
-  --color-kraft: #d4a27f;
-  --color-ink: #141413;
+  /* Couleurs fixes, identiques dans les deux modes. */
+  --color-ivory: var(--ivory);
+  --color-ivory-shade: var(--ivory-shade);
+  --color-ink: var(--ink);
+  --color-kraft: var(--kraft);
 }
 
 @layer base {
@@ -166,6 +175,23 @@
   animation: fade-in 250ms ease-out backwards;
 }
 
+/* Apparition au scroll (composant Reveal) : état initial rendu côté serveur,
+   bascule en data-reveal="in" à l'entrée dans le viewport. Au repos, ni
+   transform ni opacité partielle : aucun contexte d'empilement résiduel. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .enter,
   .enter-rise,
@@ -181,6 +207,7 @@
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    transition: none;
   }
 }
 
@@ -219,7 +246,8 @@
 }
 
 /* ─── Manifeste : mots allumés au fil du scroll ───────────
-   Teinte « éteinte » ≥ 3:1 (texte large) dans les deux modes. */
+   Teinte « éteinte » ≥ 3:1 dans les deux modes : assez claire pour que
+   l'allumage se voie, y compris sur mobile (choix assumé : état transitoire). */
 :root {
   --manifesto-dim: #8a8883;
 }
@@ -263,4 +291,15 @@
 
 body {
   background-image: var(--grain);
+}
+
+/* Accueil plein écran : pas d'effet rebond en haut ou en bas de page, qui
+   découvrirait une bande de fond clair autour du hero sombre. */
+html:has([data-hero]) {
+  overscroll-behavior-y: none;
+}
+
+/* Repli du hero sans WebGL (ou contexte GPU perdu) : même ambiance que le shader. */
+.hero-fallback {
+  background: radial-gradient(circle at 50% 50%, var(--ink) 20%, #4d3321 60%, var(--kraft-deep) 100%);
 }

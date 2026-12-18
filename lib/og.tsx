@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og"
 
+import { palette } from "@/lib/palette"
+
 export const ogSize = { width: 1200, height: 630 }
 export const ogAlt = "Théo Noyon - Junior GTM & Marketing Operations"
 
@@ -19,12 +21,7 @@ async function loadGoogleFont(family: string, weight: number, axes = "wght", val
  */
 const nbsp = (text: string) => text.replaceAll(" ", "\u00a0")
 
-const ink = "#141413"
-const muted = "#5e5d59"
-const accent = "#8f5f3a"
-const kraft = "#d4a27f"
-const ivory = "#faf9f5"
-const line = "#e8e6dc"
+const { ink, muted, kraftDeep: accent, kraft, ivory, line } = palette
 
 /** Fraunces en version « soft » (titres du site). */
 const loadSerif = () => loadGoogleFont("Fraunces", 400, "SOFT,wght", "100,400")

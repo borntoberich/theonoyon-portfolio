@@ -1,9 +1,13 @@
 "use client"
 
-import { m, useInView, useReducedMotion } from "framer-motion"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 
-/** Fade + translate subtil à l'entrée dans le viewport (500ms, easeOut). */
+/**
+ * Fade + translate subtil à l'entrée dans le viewport (500ms, easeOut).
+ * L'état initial est rendu côté serveur (attribut `data-reveal`) : aucun
+ * flash au chargement. La transition est en CSS (globals.css) ; ce composant
+ * ne fait que basculer l'attribut quand le bloc entre dans le viewport.
+ */
 export function Reveal({
   children,
   className,
@@ -18,21 +22,32 @@ export function Reveal({
   delay?: number
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" })
-  const reduceMotion = useReducedMotion()
 
-  if (disabled || reduceMotion) return <div className={className}>{children}</div>
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        el.dataset.reveal = "in"
+        io.disconnect()
+      },
+      { rootMargin: "0px 0px -10% 0px" }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  if (disabled) return <div className={className}>{children}</div>
 
   return (
-    <m.div
+    <div
       ref={ref}
-      data-reveal
+      data-reveal=""
       className={className}
-      initial={{ opacity: 0, y: 8 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
-      transition={{ duration: 0.5, ease: "easeOut", delay }}
+      style={delay ? ({ "--reveal-delay": `${delay}s` } as React.CSSProperties) : undefined}
     >
       {children}
-    </m.div>
+    </div>
   )
 }

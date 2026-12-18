@@ -39,19 +39,21 @@ export function Nav() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b transition-colors duration-300",
+        // Hauteur fixe de 64px, bordure comprise : le hero remonte d'exactement
+        // autant (-mt-16), sans laisser apparaître 1px du fond de page en haut.
+        "sticky top-0 z-50 h-16 border-b transition-colors duration-300",
         overlay
           ? cn(
-              "border-transparent text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]",
+              "border-transparent text-ivory [&_:focus-visible]:outline-kraft",
               // Verre sombre dès qu'on défile : le bas du hero ne se mêle pas aux liens.
-              scrolled ? "bg-[#141413]/55 backdrop-blur-md" : "bg-transparent"
+              scrolled ? "bg-ink/55 backdrop-blur-md" : "bg-transparent"
             )
           : scrolled
             ? "border-border bg-background/80 backdrop-blur-md"
             : "border-transparent bg-background"
       )}
     >
-      <Container size="wide" className="flex h-16 items-center justify-between">
+      <Container size="wide" className="flex h-full items-center justify-between">
         <AnimatedLink
           href="/"
           className="text-[15px] font-medium tracking-[-0.01em]"
@@ -72,8 +74,8 @@ export function Nav() {
                       "text-sm",
                       overlay
                         ? active
-                          ? "text-[#faf9f5]"
-                          : "text-[#faf9f5]/75 hover:text-[#faf9f5]"
+                          ? "text-ivory"
+                          : "text-ivory/75 hover:text-ivory"
                         : active
                           ? "text-foreground hover:text-foreground"
                           : "text-muted-foreground hover:text-foreground"
@@ -88,7 +90,7 @@ export function Nav() {
           <ThemeToggle
             className={cn(
               "-mr-2",
-              overlay && "text-[#faf9f5]/75 hover:text-[#faf9f5]"
+              overlay && "text-ivory/75 hover:text-ivory"
             )}
           />
         </nav>

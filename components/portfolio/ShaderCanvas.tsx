@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils"
  * - ~60 images/s à cadence régulière ; la résolution baisse d'elle-même si le GPU peine.
  * - prefers-reduced-motion ou rendu sans GPU : une seule image fixe.
  * - Sans WebGL : le dégradé CSS du conteneur reste visible.
+ * - Contexte GPU perdu (mise en veille, onglet longtemps en arrière-plan sur
+ *   mobile) : retour en fondu au dégradé, puis relance si le navigateur le rend.
  */
 export function ShaderCanvas({
   className,
@@ -30,6 +32,9 @@ export function ShaderCanvas({
   const pausedRef = useRef(false)
   const [supported, setSupported] = useState(true)
   const [shown, setShown] = useState(false)
+  const [lost, setLost] = useState(false)
+  // Incrémenté quand le navigateur rend le contexte GPU : recrée le programme.
+  const [generation, setGeneration] = useState(0)
   const paramsKey = JSON.stringify(params ?? {})
 
   useEffect(() => {
@@ -64,6 +69,7 @@ export function ShaderCanvas({
     let lastScroll = -1
     let visible = true
     let ready = false
+    let contextLost = false
     const mouse: [number, number] = [0, 0]
     const target: [number, number] = [0, 0]
 
@@ -120,6 +126,7 @@ export function ShaderCanvas({
 
     const start = () => {
       cancelAnimationFrame(raf)
+      if (contextLost) return
       if (reduced) {
         draw()
         return
@@ -168,8 +175,21 @@ export function ShaderCanvas({
       else start()
     }
     document.addEventListener("visibilitychange", onVisibility)
-    const ro = new ResizeObserver(() => ready && draw())
+    const ro = new ResizeObserver(() => ready && !contextLost && draw())
     ro.observe(canvas)
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault() // autorise la restauration du contexte
+      contextLost = true
+      stop()
+      setLost(true)
+    }
+    const onContextRestored = () => {
+      setLost(false)
+      setGeneration((g) => g + 1)
+    }
+    canvas.addEventListener("webglcontextlost", onContextLost)
+    canvas.addEventListener("webglcontextrestored", onContextRestored)
 
     return () => {
       stop()
@@ -179,8 +199,10 @@ export function ShaderCanvas({
       document.removeEventListener("visibilitychange", onVisibility)
       io.disconnect()
       ro.disconnect()
+      canvas.removeEventListener("webglcontextlost", onContextLost)
+      canvas.removeEventListener("webglcontextrestored", onContextRestored)
     }
-  }, [paramsKey, interactive])
+  }, [paramsKey, interactive, generation])
 
   return (
     <>
@@ -189,17 +211,17 @@ export function ShaderCanvas({
         aria-hidden="true"
         className={cn(
           "absolute inset-0 -z-10 h-full w-full transition-opacity duration-1000",
-          (!supported || !shown) && "opacity-0!",
+          (!supported || !shown || lost) && "opacity-0!",
           className
         )}
       />
-      {showControl && supported && (
+      {showControl && supported && !lost && (
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
           aria-label={paused ? "Relancer l'animation" : "Mettre l'animation en pause"}
-          className="absolute right-4 bottom-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-[#141413]/70 text-[#faf9f5] backdrop-blur-sm transition-colors hover:bg-[#141413] motion-reduce:hidden md:right-6 md:bottom-6"
+          className="absolute right-4 bottom-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-ink/70 text-ivory backdrop-blur-sm transition-colors hover:bg-ink motion-reduce:hidden md:right-6 md:bottom-6"
         >
           {paused ? (
             <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">

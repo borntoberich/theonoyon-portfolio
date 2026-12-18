@@ -1,3 +1,4 @@
+import type { Viewport } from "next"
 import Link from "next/link"
 
 import { AnimatedLink } from "@/components/portfolio/AnimatedLink"
@@ -12,7 +13,11 @@ import { SectionBadge } from "@/components/portfolio/SectionBadge"
 import { ShaderCanvas } from "@/components/portfolio/ShaderCanvas"
 import { SplitReveal } from "@/components/portfolio/SplitReveal"
 import { projects } from "@/content/projects"
-import { site } from "@/lib/site"
+import { palette } from "@/lib/palette"
+import { site, siteUrl } from "@/lib/site"
+
+// Barre du navigateur mobile teintée comme le hero : l'écran reste sombre d'un bord à l'autre.
+export const viewport: Viewport = { themeColor: palette.ink }
 
 const contactRows = [
   { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: "→", attrs: {} },
@@ -32,6 +37,24 @@ const contactRows = [
     attrs: { download: site.cv.filename },
   },
 ]
+
+/**
+ * Fiche « Person » pour les moteurs de recherche (schema.org, JSON-LD).
+ * Invisible à l'écran : uniquement dans le code source de la page.
+ */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: siteUrl,
+  jobTitle: "Alternant Growth Marketing",
+  description:
+    "Junior GTM & Marketing Operations. Je conçois et déploie des workflows IA appliqués au marketing dans un environnement multi-marchés.",
+  worksFor: { "@type": "Organization", name: "Manutan Group" },
+  affiliation: { "@type": "CollegeOrUniversity", name: "KEDGE Business School" },
+  address: { "@type": "PostalAddress", addressLocality: "Paris", addressCountry: "FR" },
+  sameAs: [site.linkedin.href],
+}
 
 /** Chiffres clés : chiffres d'entreprise tirés des case studies. */
 const stats = [
@@ -65,6 +88,13 @@ const facts = [
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Échappe « < » : le contenu ne peut pas fermer la balise script.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Hero />
 
       <section aria-label="Chiffres clés" className="pt-12 pb-8 md:pt-16">
@@ -166,7 +196,7 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="contact-title" className="px-2 pb-6 md:px-3">
-        <div className="relative isolate overflow-hidden rounded-[28px] bg-[#141413] text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]">
+        <div className="relative isolate overflow-hidden rounded-[28px] bg-ink text-ivory [&_:focus-visible]:outline-kraft">
           <ShaderCanvas
             params={{ dark: 0.85, seed: 1.7 }}
             showControl={false}
@@ -178,8 +208,8 @@ export default function HomePage() {
             className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(20_20_19/0.92)_0%,rgb(20_20_19/0.7)_55%,rgb(20_20_19/0.35)_100%)]"
           />
           <Container size="wide" className="py-16 md:py-28">
-            <p className="font-mono text-[13px] tracking-[0.02em] text-[#faf9f5]/70">
-              <span className="text-[#faf9f5]">03</span>
+            <p className="font-mono text-[13px] tracking-[0.02em] text-ivory/70">
+              <span className="text-ivory">03</span>
               <span aria-hidden="true"> / </span>
               <span className="sr-only"> — </span>
               Contact
@@ -192,24 +222,24 @@ export default function HomePage() {
             </h2>
 
             <Reveal delay={0.3}>
-              <ul className="mt-14 border-t border-[#faf9f5]/20">
+              <ul className="mt-14 border-t border-ivory/20">
                 {contactRows.map((row) => (
-                  <li key={row.label} className="border-b border-[#faf9f5]/20">
+                  <li key={row.label} className="border-b border-ivory/20">
                     <a
                       href={row.href}
                       {...row.attrs}
                       className="group flex items-center justify-between gap-6 py-5 md:py-7"
                     >
-                      <span className="w-24 shrink-0 font-mono text-[12px] tracking-[0.02em] text-[#faf9f5]/75 uppercase md:w-40">
+                      <span className="w-24 shrink-0 font-mono text-[12px] tracking-[0.02em] text-ivory/75 uppercase md:w-40">
                         {row.label}
                       </span>
-                      <span className="flex-1 truncate text-lg transition-colors duration-200 group-hover:text-[#d4a27f] md:text-3xl md:tracking-[-0.01em]">
+                      <span className="flex-1 truncate text-lg transition-colors duration-200 group-hover:text-kraft md:text-3xl md:tracking-[-0.01em]">
                         {row.value}
                         {"note" in row && <span className="sr-only"> {row.note}</span>}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="text-xl transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#d4a27f] motion-reduce:transition-none md:text-2xl"
+                        className="text-xl transition-transform duration-200 group-hover:translate-x-1 group-hover:text-kraft motion-reduce:transition-none md:text-2xl"
                       >
                         {row.icon}
                       </span>

@@ -4,7 +4,9 @@ import { Fraunces, Geist, Geist_Mono } from "next/font/google"
 import { Footer } from "@/components/portfolio/Footer"
 import { Nav } from "@/components/portfolio/Nav"
 import { Providers } from "@/components/portfolio/Providers"
+import { SiteAnalytics } from "@/components/portfolio/SiteAnalytics"
 import { pageMetadata } from "@/lib/metadata"
+import { palette } from "@/lib/palette"
 import { site, siteUrl } from "@/lib/site"
 
 import "./globals.css"
@@ -49,8 +51,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#1f1e1d" },
-    { media: "(prefers-color-scheme: light)", color: "#faf9f5" },
+    { media: "(prefers-color-scheme: dark)", color: palette.darkBackground },
+    { media: "(prefers-color-scheme: light)", color: palette.ivory },
   ],
 }
 
@@ -77,6 +79,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </Providers>
+        <SiteAnalytics />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>

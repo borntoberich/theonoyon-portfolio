@@ -43,6 +43,8 @@ content/projects.ts        contenu typé des projets (cartes + case studies)
 content/press.ts           contenu de la page presse
 lib/shader.ts              shader WebGL du hero et du panneau Contact
 lib/palette.ts             palette pour les images Open Graph (source : app/globals.css)
+lib/og.tsx                 images de partage (accueil : style du hero, converti en JPEG)
+assets/og-hero-texture.jpg fond de l'image de partage : image fixe du shader du hero
 lib/site.ts                URL du site, email, LinkedIn, CV
 public/                    CV, rapport PDF, visuel presse
 ```

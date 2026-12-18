@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
+
 import { ImageResponse } from "next/og"
 
 import { palette } from "@/lib/palette"
@@ -26,14 +29,20 @@ const { ink, muted, kraftDeep: accent, kraft, ivory, line } = palette
 /** Fraunces en version « soft » (titres du site). */
 const loadSerif = () => loadGoogleFont("Fraunces", 400, "SOFT,wght", "100,400")
 
-/** Reprend la section Contact du site (mode clair), avec le nom en titre. */
-export async function renderOgImage() {
-  const [regular, semibold, mono] = await Promise.all([
+/** Fond du hero : image fixe du shader génératif (lib/shader.ts), rendue en 1200 × 630. */
+async function loadHeroTexture() {
+  const file = await readFile(join(process.cwd(), "assets/og-hero-texture.jpg"))
+  return `data:image/jpeg;base64,${file.toString("base64")}`
+}
+
+/** Reprend le hero de l'accueil : fond génératif sombre, nom en capitales serif. */
+export async function renderHomeOgImage() {
+  const [regular, mono, serif, texture] = await Promise.all([
     loadGoogleFont("Geist", 400),
-    loadGoogleFont("Geist", 600),
     loadGoogleFont("Geist Mono", 400),
+    loadSerif(),
+    loadHeroTexture(),
   ])
-  const serif = await loadSerif()
 
   return new ImageResponse(
     (
@@ -44,49 +53,67 @@ export async function renderOgImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 80px 44px",
-          backgroundColor: ivory,
+          padding: "52px 64px 46px",
+          backgroundColor: ink,
           fontFamily: "Geist",
-          color: ink,
+          color: ivory,
           position: "relative",
         }}
       >
-        {/* Signature : forme kraft et éclat, comme l'illustration du hero. */}
-        <div
-          style={{
-            position: "absolute",
-            top: 70,
-            right: 80,
-            width: 230,
-            height: 230,
-            borderRadius: "46% 54% 50% 50% / 52% 44% 56% 48%",
-            backgroundColor: kraft,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
+        {/* eslint-disable-next-line @next/next/no-img-element -- rendu Satori, pas une page */}
+        <img
+          src={texture}
+          alt=""
+          width={ogSize.width}
+          height={ogSize.height}
+          style={{ position: "absolute", top: 0, left: 0 }}
+        />
+        {/* Voile central : le nom reste lisible même en vignette (dégradé SVG,
+            le radial-gradient CSS de Satori laisse un cadre visible). */}
+        <svg
+          width={ogSize.width}
+          height={ogSize.height}
+          viewBox={`0 0 ${ogSize.width} ${ogSize.height}`}
+          style={{ position: "absolute", top: 0, left: 0 }}
         >
+          <defs>
+            <radialGradient id="veil" cx="50%" cy="50%" r="72%">
+              <stop offset="0" stopColor={ink} stopOpacity="0.74" />
+              <stop offset="0.55" stopColor={ink} stopOpacity="0.44" />
+              <stop offset="1" stopColor={ink} stopOpacity="0.14" />
+            </radialGradient>
+          </defs>
+          <rect width={ogSize.width} height={ogSize.height} fill="url(#veil)" />
+        </svg>
+
+        <div style={{ display: "flex" }}>
           <div
             style={{
-              width: 112,
-              height: 112,
-              borderRadius: 999,
-              backgroundColor: ink,
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
+              gap: 12,
+              padding: "8px 18px",
+              borderRadius: 999,
+              backgroundColor: "rgba(20,20,19,0.6)",
+              fontFamily: "Geist Mono",
+              fontSize: 20,
             }}
           >
-            <svg width="60" height="68" viewBox="318 228 60 68">
-              <path
-                d="M348 228C351 250 356 257 378 262C356 266 351 273 348 296C345 273 340 266 318 262C340 257 345 250 348 228Z"
-                fill={ivory}
-              />
-            </svg>
+            <div style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: kraft }} />
+            {nbsp("Disponible · septembre 2027")}
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 26, color: muted }}>
+
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div
+            style={{
+              display: "flex",
+              fontFamily: "Fraunces",
+              fontSize: 22,
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+            }}
+          >
             {nbsp("Junior GTM & Marketing Operations")}
           </div>
           <div
@@ -94,21 +121,40 @@ export async function renderOgImage() {
               display: "flex",
               marginTop: 18,
               fontFamily: "Fraunces",
-              fontSize: 104,
-              fontWeight: 400,
-              letterSpacing: "-0.03em",
+              fontSize: 132,
               lineHeight: 1,
+              letterSpacing: "-0.01em",
             }}
           >
-            Th<span style={{ color: accent }}>é</span>o Noyon
+            TH<span style={{ color: kraft }}>É</span>
+            {nbsp("O NOYON")}
           </div>
-          <div style={{ display: "flex", marginTop: 32, fontSize: 32 }}>
-            {nbsp("Disponible en CDD ou CDI à partir de septembre 2027.")}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", marginTop: 34, gap: 14, fontSize: 30 }}>
-            <span>theo.noyon@hotmail.com</span>
-            <span>linkedin.com/in/theo-noyon</span>
-            <span>{nbsp("Download CV")}</span>
+          <div
+            style={{
+              display: "flex",
+              width: 96,
+              height: 2,
+              marginTop: 30,
+              backgroundColor: "rgba(250,249,245,0.7)",
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              marginTop: 28,
+              fontSize: 27,
+              lineHeight: 1.4,
+              color: "rgba(250,249,245,0.88)",
+            }}
+          >
+            {wrapLines(
+              "Je conçois et déploie des workflows IA appliqués au marketing dans un environnement multi-marchés.",
+              54
+            ).map((line) => (
+              <span key={line}>{nbsp(line)}</span>
+            ))}
           </div>
         </div>
 
@@ -117,13 +163,12 @@ export async function renderOgImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            paddingTop: 24,
-            borderTop: `1px solid ${line}`,
-            fontSize: 22,
-            color: muted,
+            fontFamily: "Geist Mono",
+            fontSize: 19,
+            color: "rgba(250,249,245,0.78)",
           }}
         >
-          <span>{nbsp("© 2026 Théo Noyon")}</span>
+          <span>{nbsp("Manutan Group · 17 marchés européens · Vu dans Le Figaro")}</span>
           <span>theonoyon-portfolio.vercel.app</span>
         </div>
       </div>
@@ -132,12 +177,22 @@ export async function renderOgImage() {
       ...ogSize,
       fonts: [
         { name: "Geist", data: regular, weight: 400, style: "normal" },
-        { name: "Geist", data: semibold, weight: 600, style: "normal" },
         { name: "Geist Mono", data: mono, weight: 400, style: "normal" },
         { name: "Fraunces", data: serif, weight: 400, style: "normal" },
       ],
     }
   )
+}
+
+/**
+ * Convertit une image Satori (PNG) en JPEG : le fond génératif ferait peser le
+ * PNG près de 1 Mo, trop pour certains aperçus de lien (WhatsApp notamment).
+ */
+export async function toJpeg(image: ImageResponse) {
+  const { default: sharp } = await import("sharp")
+  const png = Buffer.from(await image.arrayBuffer())
+  const jpeg = await sharp(png).jpeg({ quality: 84, mozjpeg: true }).toBuffer()
+  return new Response(new Uint8Array(jpeg), { headers: { "Content-Type": "image/jpeg" } })
 }
 
 /** Coupe un texte en lignes d'au plus `max` caractères (Satori ne renvoie pas à la ligne avec des espaces insécables). */

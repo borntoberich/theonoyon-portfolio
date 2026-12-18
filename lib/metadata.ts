@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import { ogAlt, ogSize } from "@/lib/og"
 import { site } from "@/lib/site"
 
-const defaultImage = { url: "/opengraph-image", alt: ogAlt }
+// « v » : à incrémenter quand l'image change, pour forcer les réseaux à la recharger.
+const defaultImage = { url: "/opengraph-image?v=2", alt: ogAlt }
 
 export function pageMetadata({
   title,

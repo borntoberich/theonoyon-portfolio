@@ -36,7 +36,7 @@ export function Hero() {
           <h1
             id="hero-title"
             aria-label="Théo Noyon"
-            className="enter mt-6 font-serif text-[56px] leading-[0.95] font-normal tracking-[-0.01em] uppercase md:text-[112px] lg:text-[136px]"
+            className="enter-rise mt-6 font-serif text-[56px] leading-[0.95] font-normal tracking-[-0.01em] uppercase md:text-[112px] lg:text-[136px]"
             style={{ "--delay": "80ms" } as React.CSSProperties}
           >
             Th<span className="text-[#d4a27f]">é</span>o
@@ -49,7 +49,7 @@ export function Hero() {
             style={{ "--delay": "160ms" } as React.CSSProperties}
           />
           <p
-            className="enter mt-8 max-w-[520px] text-[#faf9f5]/85 md:text-lg"
+            className="enter-rise mt-8 max-w-[520px] text-[#faf9f5]/85 md:text-lg"
             style={{ "--delay": "200ms" } as React.CSSProperties}
           >
             Je conçois et déploie des workflows IA appliqués au marketing dans un
@@ -75,11 +75,16 @@ export function Hero() {
           </div>
         </div>
 
-        <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 p-5 pr-20 font-mono text-[12px] tracking-[0.02em] text-[#faf9f5]/75 md:p-8">
+        {/* Mobile : éléments empilés, sans séparateurs qui pendraient en fin de ligne. */}
+        <ul className="flex flex-col items-start gap-y-1 p-5 pr-20 font-mono text-[12px] tracking-[0.02em] text-[#faf9f5]/75 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 md:p-8">
           <li>Manutan Group</li>
-          <li aria-hidden="true">·</li>
+          <li aria-hidden="true" className="hidden sm:block">
+            ·
+          </li>
           <li>17 marchés européens</li>
-          <li aria-hidden="true">·</li>
+          <li aria-hidden="true" className="hidden sm:block">
+            ·
+          </li>
           <li>
             <Link
               href="/press/figaro"

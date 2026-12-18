@@ -145,6 +145,22 @@
   animation-delay: var(--delay, 0ms);
 }
 
+/* Variante sans fondu pour les éléments les plus visibles du hero (nom,
+   punchline) : peints dès le premier rendu, ce qui avance le LCP. */
+@keyframes rise {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.enter-rise {
+  animation: rise 500ms ease-out backwards;
+  animation-delay: var(--delay, 0ms);
+}
+
 /* Fondu court à chaque changement de page (app/template.tsx). */
 .page-enter {
   animation: fade-in 250ms ease-out backwards;
@@ -152,6 +168,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .enter,
+  .enter-rise,
   .page-enter {
     animation: none;
   }

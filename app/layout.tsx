@@ -22,10 +22,13 @@ const fraunces = Fraunces({
   display: "swap",
 })
 
+// Mono : petites étiquettes uniquement, pas de préchargement (laisse la bande
+// passante aux polices du hero, éléments les plus visibles au chargement).
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  preload: false,
 })
 
 export const metadata: Metadata = {

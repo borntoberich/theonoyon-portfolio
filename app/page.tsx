@@ -137,7 +137,7 @@ export default function HomePage() {
 
       <section aria-labelledby="contact-title" className="px-2 pb-6 md:px-3">
         <div className="relative isolate overflow-hidden rounded-[28px] bg-[#141413] text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]">
-          <ShaderCanvas calm showControl={false} className="opacity-50" />
+          <ShaderCanvas params={{ dark: 0.85, seed: 1.7 }} showControl={false} className="opacity-50" />
           {/* Voile : lisibilité du titre et des lignes de contact. */}
           <div
             aria-hidden="true"

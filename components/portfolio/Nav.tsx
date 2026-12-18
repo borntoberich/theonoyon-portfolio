@@ -18,21 +18,33 @@ const links = [
 export function Nav() {
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
+  // Sur la homepage, la nav est posée sur le hero sombre tant qu'elle le chevauche.
+  const [overlay, setOverlay] = useState(pathname === "/")
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      const hero = document.querySelector("[data-hero]")
+      setOverlay(!!hero && hero.getBoundingClientRect().bottom > 72)
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [pathname])
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b transition-colors duration-200",
-        scrolled
-          ? "border-border bg-background/80 backdrop-blur-md"
-          : "border-transparent bg-background"
+        "sticky top-0 z-50 border-b transition-colors duration-300",
+        overlay
+          ? "border-transparent bg-transparent text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]"
+          : scrolled
+            ? "border-border bg-background/80 backdrop-blur-md"
+            : "border-transparent bg-background"
       )}
     >
       <Container size="wide" className="flex h-16 items-center justify-between">
@@ -53,8 +65,14 @@ export function Nav() {
                     href={href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "text-sm hover:text-foreground",
-                      active ? "text-foreground" : "text-muted-foreground"
+                      "text-sm",
+                      overlay
+                        ? active
+                          ? "text-[#faf9f5]"
+                          : "text-[#faf9f5]/75 hover:text-[#faf9f5]"
+                        : active
+                          ? "text-foreground hover:text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {label}
@@ -63,7 +81,12 @@ export function Nav() {
               )
             })}
           </ul>
-          <ThemeToggle className="-mr-2" />
+          <ThemeToggle
+            className={cn(
+              "-mr-2",
+              overlay && "text-[#faf9f5]/75 hover:text-[#faf9f5]"
+            )}
+          />
         </nav>
       </Container>
     </header>

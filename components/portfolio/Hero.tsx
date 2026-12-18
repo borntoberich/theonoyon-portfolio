@@ -5,20 +5,21 @@ import { site } from "@/lib/site"
 
 /**
  * Hero plein écran : visuel génératif en fond, texte centré en capitales serif.
- * Panneau sombre identique en light et dark.
+ * Panneau sombre identique en light et dark. Remonte sous la nav (-mt-16),
+ * qui devient transparente par-dessus (data-hero, voir Nav).
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="px-2 pb-6 md:px-3">
+    <section data-hero aria-labelledby="hero-title" className="-mt-16 px-2 pt-2 pb-6 md:px-3 md:pt-3">
       <div
         className="relative isolate flex min-h-[620px] flex-col overflow-hidden rounded-[28px] text-[#faf9f5] [&_:focus-visible]:outline-[#d4a27f]"
         style={{
-          height: "calc(100svh - 4.75rem)",
-          maxHeight: 980,
+          height: "calc(100svh - 1rem)",
+          maxHeight: 1040,
           background: "radial-gradient(circle at 50% 50%, #141413 20%, #4d3321 60%, #8f5f3a 100%)",
         }}
       >
-        <div className="flex items-start justify-between p-5 md:p-8">
+        <div className="flex items-start justify-between px-5 pt-20 md:px-8 md:pt-24">
           <p className="enter inline-flex items-center gap-2 rounded-full bg-[#141413]/60 px-3 py-1 font-mono text-[12px] tracking-[0.02em] backdrop-blur-sm">
             <span aria-hidden="true" className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#d4a27f] opacity-70 motion-reduce:animate-none" />
@@ -89,7 +90,7 @@ export function Hero() {
           </li>
         </ul>
 
-        <ShaderCanvas />
+        <ShaderCanvas interactive />
       </div>
     </section>
   )

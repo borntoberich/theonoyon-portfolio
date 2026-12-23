@@ -47,7 +47,7 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   url: siteUrl,
-  jobTitle: "Alternant Growth Marketing",
+  jobTitle: "Alternant Campaign & Trade Marketing",
   description:
     "Junior GTM & Marketing Operations. Je conçois et déploie des workflows IA appliqués au marketing dans un environnement multi-marchés.",
   worksFor: { "@type": "Organization", name: "Manutan Group" },
@@ -59,8 +59,8 @@ const personJsonLd = {
 /** Chiffres clés : chiffres d'entreprise tirés des case studies. */
 const stats = [
   {
-    value: "5,5 M€",
-    label: "de contributions fournisseurs : processus Trade Marketing cartographié sur 17 marchés",
+    value: "17 marchés",
+    label: "couverts par le processus Trade Marketing que j'ai cartographié, avec plus de 200 fournisseurs",
     href: "/projects/automation-ia",
   },
   {
@@ -80,7 +80,7 @@ const manifesto =
   "Mon terrain de jeu : l'IA appliquée au marketing en environnement enterprise. Pas les démos et les slides d'inspiration - la production réelle, avec ses contraintes de scale, d'adoption et de fiabilité."
 
 const facts = [
-  { label: "Currently", value: "Alternant Growth Marketing\u00a0· Manutan Group (17\u00a0pays)" },
+  { label: "Currently", value: "Alternant Campaign & Trade Marketing\u00a0· Manutan Group (17\u00a0pays)" },
   { label: "Education", value: "Master KEDGE Strategic Branding & Marketing\u00a0· 2027" },
   { label: "Based in", value: "Paris" },
 ]

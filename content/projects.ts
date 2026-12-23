@@ -57,11 +57,11 @@ export const projects: Project[] = [
     title:
       "Cartographie et architecture IA d'un processus Trade Marketing multi-pays",
     summary:
-      "Analyse end-to-end d'un processus représentant 5,5 M€ annuels sur 17 marchés européens et 225 fournisseurs. Proposition d'architecture IA soumise au comité innovation.",
+      "Analyse end-to-end d'un processus représentant plusieurs millions d'euros par an sur 17 marchés européens et plus de 200 fournisseurs. Proposition d'architecture IA soumise au comité innovation.",
     org: "Manutan Group",
     date: "2026",
     tags: ["Process", "AI-architecture", "Multi-market"],
-    tldr: "Analyse end-to-end d'un processus Trade Marketing représentant 5,5 M€ annuels sur 17 marchés européens et 225 fournisseurs. Proposition d'une architecture IA soumise au comité innovation.",
+    tldr: "Analyse end-to-end d'un processus Trade Marketing représentant plusieurs millions d'euros par an sur 17 marchés européens et plus de 200 fournisseurs. Proposition d'une architecture IA soumise au comité innovation.",
     meta: [
       {
         label: "Context",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
         blocks: [
           {
             type: "p",
-            text: "Le processus Trade Marketing chez Manutan Group orchestre les campagnes promotionnelles co-financées avec les fournisseurs sur 17 marchés européens. Volume annuel : 5,5 M€. Fournisseurs impliqués : 225. Interlocuteurs transverses : marketing, sales, product, subsidiaries locales.",
+            text: "Le processus Trade Marketing chez Manutan Group orchestre les campagnes promotionnelles co-financées avec les fournisseurs sur 17 marchés européens. Volume annuel : plusieurs millions d'euros. Fournisseurs impliqués : plus de 200. Interlocuteurs transverses : marketing, sales, product, subsidiaries locales.",
           },
           {
             type: "p",
@@ -115,8 +115,8 @@ export const projects: Project[] = [
           {
             type: "ul",
             items: [
-              "63% des réservations de campagnes ne contenaient pas la référence produit au moment de la saisie initiale, forçant les équipes à revenir en aval pour compléter l'information.",
-              "120 à 360 heures par an étaient consommées en ressaisie manuelle entre systèmes non connectés, avec un taux d'erreur associé non nul.",
+              "Une majorité des réservations de campagnes ne contenaient pas la référence produit au moment de la saisie initiale, forçant les équipes à revenir en aval pour compléter l'information.",
+              "Plus d'une centaine d'heures par an étaient consommées en ressaisie manuelle entre systèmes non connectés, avec un taux d'erreur associé non nul.",
             ],
           },
           {
@@ -154,7 +154,7 @@ export const projects: Project[] = [
             type: "ul",
             items: [
               "L'analyse process est un préalable non négociable à toute proposition IA. Sans cartographie honnête du réel, on automatise un processus imaginé et non le processus vécu.",
-              "La friction chiffrée est bien plus persuasive que la friction ressentie. \"63% des réservations sans référence produit\" a plus de poids en comité que \"c'est compliqué\".",
+              "La friction chiffrée est bien plus persuasive que la friction ressentie. Un pourcentage de réservations incomplètes a plus de poids en comité que \"c'est compliqué\".",
               "L'IA n'est pas toujours la meilleure réponse. Pour être défendable, la proposition doit démontrer que l'IA fait ce qu'un système déterministe ne peut pas faire - sinon on empile de la complexité.",
             ],
           },
@@ -166,7 +166,7 @@ export const projects: Project[] = [
       href: "/projects/quality-control",
     },
     seo: {
-      title: "Automatisation IA d'un processus Trade Marketing 5,5 M€ - Théo Noyon",
+      title: "Automatisation IA d'un processus Trade Marketing multi-pays - Théo Noyon",
       description:
         "Cartographie end-to-end et architecture IA d'un processus multi-pays chez Manutan Group. Comité innovation.",
     },
@@ -180,7 +180,7 @@ export const projects: Project[] = [
     org: "Manutan Group",
     date: "2026",
     tags: ["Automation", "Quality-control", "AI-prototyping"],
-    tldr: "Automatisation du contrôle de ≈ 1 000 animations trade par an, soit ≈ 5,5 M€ de contributions fournisseurs : ≈ 81 % de temps de contrôle en moins et des anomalies détectées dès la mise en ligne. Conçu seul, pilote validé, déployé sur les 17 sites e-commerce du groupe.",
+    tldr: "Automatisation du contrôle de ≈ 1 000 animations trade par an, soit plusieurs millions d'euros de contributions fournisseurs : ≈ 81 % de temps de contrôle en moins et des anomalies détectées dès la mise en ligne. Conçu seul, pilote validé, déployé sur les 17 sites e-commerce du groupe.",
     meta: [
       { label: "Context", value: "Manutan Group · Trade Marketing" },
       { label: "Period", value: "2026" },
@@ -203,7 +203,7 @@ export const projects: Project[] = [
           },
           {
             type: "p",
-            text: "Carrousels produits sponsorisés, bannières catégorie, packs, logos menu, pages marque : ces animations représentent environ 5,5 M€ de contributions fournisseurs par an, soit environ 1 000 animations.",
+            text: "Carrousels produits sponsorisés, bannières catégorie, packs, logos menu, pages marque : ces animations représentent plusieurs millions d'euros de contributions fournisseurs par an, soit environ 1 000 animations.",
           },
         ],
         cta: {

@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Théo Noyon - Junior GTM & Marketing Operations",
     description:
-      "Alternant Growth Marketing chez Manutan Group, expertise concrète en IA appliquée au marketing multi-marchés. Master KEDGE 2027.",
+      "Alternant Campaign & Trade Marketing chez Manutan Group, expertise concrète en IA appliquée au marketing multi-marchés. Master KEDGE 2027.",
     path: "/",
   }),
 }
